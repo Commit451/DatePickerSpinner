@@ -15,10 +15,16 @@ group = findProperty("GROUP") as String
 version = findProperty("VERSION_NAME") as String
 
 kotlin {
-    androidLibrary {
+    jvmToolchain(libs.versions.compilerJava.get().toInt())
+
+    android {
         namespace = "com.commit451.datepickerspinner"
-        compileSdk = 37
-        minSdk = 21
+        compileSdk {
+            version = release(libs.versions.androidCompileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.androidLibraryMinSdk.get().toInt()
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_21)
@@ -63,12 +69,12 @@ kotlin {
         }
 
         commonTest.dependencies {
-            implementation(kotlin("test"))
+            implementation(libs.kotlinTest)
         }
 
         jvmTest.dependencies {
             implementation(libs.composeUiTest)
-            implementation(compose.desktop.currentOs)
+            implementation(libs.composeDesktop)
         }
     }
 }

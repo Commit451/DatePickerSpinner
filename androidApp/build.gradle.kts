@@ -7,12 +7,16 @@ plugins {
 
 android {
     namespace = "com.commit451.datepickerspinner.sample"
-    compileSdk = 37
+    compileSdk {
+        version = release(libs.versions.androidCompileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.commit451.datepickerspinner.sample"
-        minSdk = 24
-        targetSdk = 37
+        minSdk = libs.versions.androidSampleMinSdk.get().toInt()
+        targetSdk = libs.versions.androidTargetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
     }
@@ -28,6 +32,8 @@ android {
 }
 
 kotlin {
+    jvmToolchain(libs.versions.compilerJava.get().toInt())
+
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
     }

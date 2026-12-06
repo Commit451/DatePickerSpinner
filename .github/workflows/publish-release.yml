@@ -15,13 +15,22 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Install JDK
-        uses: actions/setup-java@v5
+      - name: Install compiler JDK
+        id: compilerJdk
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: zulu
           java-version: '21'
+
+      - name: Install Gradle JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: zulu
+          java-version: '25'
           cache: gradle
 
       - name: Publish all publications
@@ -29,6 +38,8 @@ jobs:
           ./gradlew
           publishAllPublicationsToMavenCentralRepository
           -PVERSION_NAME="${GITHUB_REF_NAME}"
+          -Dorg.gradle.java.installations.paths="${{ steps.compilerJdk.outputs.path }},${JAVA_HOME}"
+          --stacktrace --warning-mode all
           --no-configuration-cache
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
