@@ -33,6 +33,8 @@ jobs:
           cache: gradle
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
+      - name: Refresh Kotlin JS yarn lock in the runner workspace
+        run: ./gradlew kotlinUpgradeYarnLock --no-daemon --warning-mode all
       - name: Build, test, lint & package Android, JVM & Web
         run: >-
           xvfb-run --auto-servernum ./gradlew
