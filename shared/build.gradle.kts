@@ -9,10 +9,16 @@ plugins {
 }
 
 kotlin {
-    androidLibrary {
+    jvmToolchain(libs.versions.compilerJava.get().toInt())
+
+    android {
         namespace = "com.commit451.datepickerspinner.sample.shared"
-        compileSdk = 37
-        minSdk = 24
+        compileSdk {
+            version = release(libs.versions.androidCompileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.androidSampleMinSdk.get().toInt()
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_21)
