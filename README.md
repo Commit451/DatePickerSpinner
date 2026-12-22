@@ -15,6 +15,9 @@ The missing DatePickerSpinner from Material Design
 - iOS (arm64, simulator arm64)
 - Web (Wasm, JS)
 
+The library supports both Kotlin/JS and Kotlin/Wasm. The browser **sample** is Wasm-only
+and requires a browser with WasmGC. Build it with `./gradlew :webApp:wasmJsBrowserDistribution`.
+
 ## Gradle
 
 ### Multiplatform

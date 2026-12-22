@@ -44,19 +44,18 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
 
+    // Publish both Kotlin libraries, but leave browser executables to the Wasm sample.
     js {
-        browser()
-        // Compose UI's Skiko runtime is only loaded when the JS tests run through a
-        // webpack bundle, which requires an executable binary (CMP-4906).
-        binaries.executable()
+        browser {
+            testTask { enabled = false }
+        }
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
-        browser()
-        // Same requirement as js: the Skiko runtime only loads from a
-        // webpack-bundled executable binary (CMP-4906).
-        binaries.executable()
+        browser {
+            testTask { enabled = false }
+        }
     }
 
     sourceSets {
