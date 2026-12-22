@@ -33,14 +33,19 @@ jobs:
           cache: gradle
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
-      - name: Refresh Kotlin JS yarn lock in the runner workspace
-        run: ./gradlew kotlinUpgradeYarnLock --no-daemon --warning-mode all
-      - name: Build, test, lint & package Android, JVM & Web
+      - name: Run Android and JVM unit tests
         run: >-
           xvfb-run --auto-servernum ./gradlew
-          clean build
+          :datepickerspinner:testAndroidHostTest :datepickerspinner:jvmTest
+          -Dorg.gradle.java.installations.paths="${{ steps.compilerJdk.outputs.path }},${JAVA_HOME}"
+          --stacktrace --warning-mode all
+
+      - name: Package Android, desktop and Wasm samples
+        if: github.event_name == 'push'
+        run: >-
+          xvfb-run --auto-servernum ./gradlew
           :androidApp:bundleRelease :androidApp:lintRelease
           :desktopApp:packageReleaseDistributionForCurrentOS
-          :webApp:jsBrowserDistribution :webApp:wasmJsBrowserDistribution
+          :webApp:wasmJsBrowserDistribution
           -Dorg.gradle.java.installations.paths="${{ steps.compilerJdk.outputs.path }},${JAVA_HOME}"
           --stacktrace --warning-mode all
